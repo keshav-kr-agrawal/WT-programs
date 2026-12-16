@@ -1,0 +1,127 @@
+/* ============================================================
+   External style sheet for experiment 3
+   Styles for the tags h2, h3, hr, p, div, span, time, img and a
+   ============================================================ */
+
+/* element selectors, one rule for every tag of that type */
+h2 {
+    color: #1f4e79;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    border-bottom: 2px solid #1f4e79;
+    padding-bottom: 4px;
+}
+
+h3 {
+    color: #2e6b30;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-style: italic;
+}
+
+hr {
+    border: 0;
+    height: 2px;
+    background-color: #bbbbbb;
+    margin: 22px 0;
+}
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333333;
+}
+
+div {
+    border: 1px solid #999999;
+    background-color: #fafafa;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+span {
+    color: #a13d0b;
+    font-weight: bold;
+}
+
+time {
+    background-color: #eef3f8;
+    border: 1px solid #b9cde1;
+    padding: 1px 6px;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+}
+
+img {
+    width: 180px;
+    border: 4px solid #dddddd;
+    border-radius: 6px;
+    padding: 3px;
+    background-color: #ffffff;
+}
+
+a {
+    color: #0b5fa5;
+    text-decoration: none;
+    border-bottom: 1px dotted #0b5fa5;
+}
+
+/* ============================================================
+   Different CSS selectors
+   ============================================================ */
+
+/* class selector: applies to every element with class="highlight" */
+.highlight {
+    background-color: #fff3b0;
+}
+
+/* id selector: applies to the single element with id="intro" */
+#intro {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* grouping selector: one rule for several tags */
+h2, h3 {
+    letter-spacing: 0.4px;
+}
+
+/* descendant selector: any p inside a div, at any depth */
+div p {
+    color: #3d3d3d;
+    font-size: 14px;
+}
+
+/* child selector: only the direct children of the ul */
+ul > li {
+    margin-bottom: 6px;
+}
+
+/* adjacent sibling selector: the first p that comes right after an h3 */
+h3 + p {
+    font-style: italic;
+}
+
+/* attribute selector: only links that open in a new tab */
+a[target="_blank"]::after {
+    content: " (opens in a new tab)";
+    font-size: 12px;
+    color: #777777;
+}
+
+/* pseudo-class: the style while the mouse is over the link */
+a:hover {
+    color: #b30000;
+    border-bottom-color: #b30000;
+}
+
+/* pseudo-class on a position */
+li:first-child {
+    font-weight: bold;
+}
+
+/* pseudo-element: styles only the first line of a paragraph */
+p::first-line {
+    font-variant: small-caps;
+}

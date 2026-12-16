@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajax with and without jQuery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>Experiment 10: Ajax with and without jQuery</h2>
+    <p class="note">
+        This page reads files from the data folder, so it has to be opened
+        through a local server and not by double clicking the file. For example,
+        run <code>python3 -m http.server 8000</code> in this folder and open
+        http://localhost:8000/ajax.html
+    </p>
+
+    <!-- (a) plain JavaScript -->
+    <section class="demo">
+        <h3>(a) ajax() without jQuery, using XMLHttpRequest</h3>
+        <button type="button" id="xhrButton" onclick="loadWithXHR()">Load the text file</button>
+        <div class="result" id="xhrResult"></div>
+    </section>
+
+    <!-- (b) jQuery ajax() -->
+    <section class="demo">
+        <h3>(b) ajax() with jQuery</h3>
+        <button type="button" id="jqueryButton">Load the text file</button>
+        <div class="result" id="jqueryResult"></div>
+    </section>
+
+    <!-- (c) getJSON -->
+    <section class="demo">
+        <h3>(c) getJSON() in jQuery</h3>
+        <button type="button" id="jsonButton">Read employees.json</button>
+        <div class="result" id="jsonResult"></div>
+    </section>
+
+    <!-- (d) parseJSON -->
+    <section class="demo">
+        <h3>(d) parseJSON() to display JSON values</h3>
+        <textarea id="jsonText" rows="7" cols="60">{
+  "name": "Keshav Agrawal",
+  "usn": "1AB21CS001",
+  "marks": 92,
+  "subjects": ["Web Technology", "DBMS", "Computer Networks"]
+}</textarea>
+        <br>
+        <button type="button" id="parseButton">Parse the JSON text</button>
+        <div class="result" id="parseResult"></div>
+    </section>
+
+    <script src="jquery.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

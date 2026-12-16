@@ -1,0 +1,5 @@
+This text was loaded from data/message.txt without reloading the page.
+
+Ajax lets a web page ask the server for a small piece of data and put it on
+the page afterwards. The first two buttons on this page read this same file,
+one with XMLHttpRequest and one with the jQuery ajax() method.

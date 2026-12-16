@@ -1,0 +1,7 @@
+[
+  { "id": 101, "name": "Keshav Agrawal", "department": "Computer Science", "city": "Bengaluru" },
+  { "id": 102, "name": "Ananya Rao", "department": "Information Science", "city": "Mysuru" },
+  { "id": 103, "name": "Rohan Shetty", "department": "Computer Science", "city": "Mangaluru" },
+  { "id": 104, "name": "Meera Nair", "department": "Electronics", "city": "Kochi" },
+  { "id": 105, "name": "Arjun Patil", "department": "Mechanical", "city": "Hubballi" }
+]

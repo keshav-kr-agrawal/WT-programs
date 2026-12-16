@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON, CSV and Hash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>Experiment 7: JSON, CSV and hash</h2>
+    <p class="intro">
+        The first three parts run in the browser. The fourth part needs Node,
+        because crypto.createHash() belongs to the Node crypto module.
+    </p>
+
+    <!-- (a) JSON text to a JavaScript object -->
+    <section class="demo">
+        <h3>(a) Converting JSON text to a JavaScript object</h3>
+        <textarea id="jsonText" rows="8">{
+  "name": "Keshav Agrawal",
+  "usn": "1AB21CS001",
+  "semester": 6,
+  "subjects": ["Web Technology", "DBMS", "Computer Networks"],
+  "hostel": false
+}</textarea>
+        <button type="button" onclick="jsonToObject()">Convert to object</button>
+        <pre class="output" id="objectOutput"></pre>
+    </section>
+
+    <!-- (b) JSON result to a date -->
+    <section class="demo">
+        <h3>(b) Converting JSON results into a date</h3>
+        <textarea id="jsonDate" rows="4">{
+  "examName": "Web Technology lab exam",
+  "examDate": "2026-12-21T09:30:00"
+}</textarea>
+        <button type="button" onclick="jsonToDate()">Convert to date</button>
+        <pre class="output" id="dateOutput"></pre>
+    </section>
+
+    <!-- (c) JSON to CSV and CSV to JSON -->
+    <section class="demo">
+        <h3>(c) Converting JSON to CSV and CSV to JSON</h3>
+
+        <div class="two-column">
+            <div>
+                <textarea id="jsonForCsv" rows="10">[
+  { "usn": "1AB21CS001", "name": "Keshav Agrawal", "marks": 92 },
+  { "usn": "1AB21CS002", "name": "Ananya Rao", "marks": 88 },
+  { "usn": "1AB21CS003", "name": "Rohan Shetty", "marks": 76 }
+]</textarea>
+                <button type="button" onclick="jsonToCsv()">JSON to CSV</button>
+                <pre class="output" id="csvOutput"></pre>
+            </div>
+
+            <div>
+                <textarea id="csvInput" rows="10">usn,name,marks
+1AB21CS001,Keshav Agrawal,92
+1AB21CS002,Ananya Rao,88
+1AB21CS003,"Shetty, Rohan",76</textarea>
+                <button type="button" onclick="csvToJson()">CSV to JSON</button>
+                <pre class="output" id="jsonOutput"></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- (d) hash from a string, with Node -->
+    <section class="demo">
+        <h3>(d) Creating a hash from a string using crypto.createHash()</h3>
+        <p>
+            The crypto module is part of Node, not of the browser, so this part is
+            written in <code>hash.js</code> and run from the terminal in this
+            folder:
+        </p>
+        <pre class="output">node hash.js "Basic HTML Tags"</pre>
+        <p>
+            The script takes the string from the command line, passes it to
+            <code>crypto.createHash()</code> and prints the MD5, SHA-1, SHA-256
+            and SHA-512 digests of that string.
+        </p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

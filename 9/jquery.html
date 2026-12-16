@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Append, Animate and Colour</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>Experiment 9: jQuery append, animate and colour change</h2>
+
+    <!-- (a) append content -->
+    <section class="demo">
+        <h3>(a) Appending content at the end of a paragraph and a list</h3>
+        <p id="intro">
+            This paragraph already has some text in it.
+        </p>
+        <ul id="list">
+            <li>Item 1 written in the HTML</li>
+            <li>Item 2 written in the HTML</li>
+            <li>Item 3 written in the HTML</li>
+        </ul>
+        <button type="button" id="appendButton">Append content</button>
+        <span class="note" id="appendStatus"></span>
+    </section>
+
+    <!-- (b) animate a CSS state change -->
+    <section class="demo">
+        <h3>(b) Changing the state of an element with animate()</h3>
+        <p class="note">
+            The button animates the width, height, opacity and font size of the box.
+            Pressing it again puts the box back to its first state.
+        </p>
+        <div id="growBox">Small box</div>
+        <button type="button" id="animateButton">Animate the box</button>
+    </section>
+
+    <!-- (c) colour change while animating -->
+    <section class="demo">
+        <h3>(c) Changing the colour of every div that is animated</h3>
+        <p class="note">
+            All three divs below are animated at the same time. The step callback of
+            animate() sets a new background colour on each of them while they move.
+        </p>
+        <div class="stage">
+            <div class="box">div 1</div>
+            <div class="box">div 2</div>
+            <div class="box">div 3</div>
+        </div>
+        <button type="button" id="colourButton">Animate and change colour</button>
+    </section>
+
+    <!-- jQuery is kept in this folder so that the page works without internet -->
+    <script src="jquery.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

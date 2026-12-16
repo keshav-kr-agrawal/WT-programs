@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Time Table</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 30px;
+            background-color: #fdfdfd;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        caption {
+            font-size: 22px;
+            font-weight: bold;
+            padding-bottom: 12px;
+            color: #1f4e79;
+        }
+
+        th, td {
+            border: 1px solid #444444;
+            padding: 8px 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* header row of the timetable */
+        thead th {
+            background-color: #33506b;
+            color: #ffffff;
+        }
+
+        /* colour option for rows: odd and even rows get different shades */
+        .row-odd {
+            background-color: #f6f8fa;
+        }
+
+        .row-even {
+            background-color: #ffffff;
+        }
+
+        /* lab hours are highlighted in yellow */
+        .lab {
+            background-color: #fff2a8;
+            font-weight: bold;
+        }
+
+        /* elective hours are highlighted in green */
+        .elective {
+            background-color: #cdeccd;
+            font-weight: bold;
+        }
+
+        /* the lunch column */
+        .break {
+            background-color: #f0dcdc;
+            writing-mode: vertical-rl;
+            letter-spacing: 2px;
+        }
+
+        /* table footer */
+        tfoot td {
+            background-color: #e8eef5;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <table>
+        <caption>Time Table</caption>
+
+        <!-- Table header: two header rows, the first one uses rowspan and colspan -->
+        <thead>
+            <tr>
+                <th rowspan="2">Day / Period</th>
+                <th>I</th>
+                <th>II</th>
+                <th>III</th>
+                <th>IV</th>
+                <th rowspan="2">Lunch Break</th>
+                <th>V</th>
+                <th>VI</th>
+                <th>VII</th>
+            </tr>
+            <tr>
+                <th>9:00 - 9:55</th>
+                <th>9:55 - 10:50</th>
+                <th>11:05 - 12:00</th>
+                <th>12:00 - 12:55</th>
+                <th>1:40 - 2:35</th>
+                <th>2:35 - 3:30</th>
+                <th>3:30 - 4:25</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr class="row-odd">
+                <th>Monday</th>
+                <td>Web Technology</td>
+                <td>Maths III</td>
+                <td>DBMS</td>
+                <td>Operating Systems</td>
+                <!-- the lunch cell is merged down the five working days -->
+                <td rowspan="5" class="break">LUNCH</td>
+                <td>Computer Networks</td>
+                <td>Software Engineering</td>
+                <td class="elective">Elective: Python</td>
+            </tr>
+
+            <tr class="row-even">
+                <th>Tuesday</th>
+                <td>Maths III</td>
+                <td>DBMS</td>
+                <td colspan="2" class="lab">Web Technology Lab</td>
+                <td>Operating Systems</td>
+                <td>Computer Networks</td>
+                <td class="elective">Elective: Python</td>
+            </tr>
+
+            <tr class="row-odd">
+                <th>Wednesday</th>
+                <td>DBMS</td>
+                <td>Computer Networks</td>
+                <td>Software Engineering</td>
+                <td>Web Technology</td>
+                <td colspan="3" class="lab">DBMS Lab</td>
+            </tr>
+
+            <tr class="row-even">
+                <th>Thursday</th>
+                <td>Operating Systems</td>
+                <td>Software Engineering</td>
+                <td>Maths III</td>
+                <td>Computer Networks</td>
+                <td>Web Technology</td>
+                <td>DBMS</td>
+                <td class="elective">Elective: Cyber Security</td>
+            </tr>
+
+            <tr class="row-odd">
+                <th>Friday</th>
+                <td>Web Technology</td>
+                <td>Maths III</td>
+                <td>Operating Systems</td>
+                <td>Software Engineering</td>
+                <td colspan="3" class="lab">Operating Systems Lab</td>
+            </tr>
+        </tbody>
+
+        <!-- Table footer -->
+        <tfoot>
+            <tr>
+                <td colspan="9">
+                    Lab hours are highlighted in yellow and elective hours in green.
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+</body>
+</html>

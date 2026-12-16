@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <!-- The table is used to line up the labels with their input fields -->
+    <form action="#" method="post">
+        <table class="form-table">
+
+            <tr class="row-alt">
+                <td class="label"><label for="fname">Full name <span class="required">*</span></label></td>
+                <td class="field">
+                    <input type="text" id="fname" name="fname" size="30" placeholder="First and last name" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label"><label for="usn">USN</label></td>
+                <td class="field">
+                    <input type="text" id="usn" name="usn" size="15" maxlength="10" placeholder="1AB21CS001">
+                    <span class="hint">ten characters, for example 1AB21CS001</span>
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label"><label for="email">Email</label></td>
+                <td class="field">
+                    <input type="email" id="email" name="email" size="30" placeholder="name@example.com">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label"><label for="pwd">Password</label></td>
+                <td class="field">
+                    <input type="password" id="pwd" name="pwd" size="20" minlength="8">
+                    <span class="hint">at least 8 characters</span>
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label"><label for="phone">Phone number</label></td>
+                <td class="field">
+                    <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10 digits">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label"><label for="dob">Date of birth</label></td>
+                <td class="field">
+                    <input type="date" id="dob" name="dob">
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label"><label for="slot">Preferred lab slot</label></td>
+                <td class="field">
+                    <input type="time" id="slot" name="slot" value="09:00">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label"><label for="age">Age</label></td>
+                <td class="field">
+                    <input type="number" id="age" name="age" min="16" max="60" value="20">
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label"><label for="site">Portfolio link</label></td>
+                <td class="field">
+                    <input type="url" id="site" name="site" size="30" placeholder="https://example.com">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label"><label for="branch">Branch</label></td>
+                <td class="field">
+                    <select id="branch" name="branch">
+                        <option value="cse">Computer Science and Engineering</option>
+                        <option value="ise">Information Science and Engineering</option>
+                        <option value="ece">Electronics and Communication</option>
+                        <option value="mech">Mechanical Engineering</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label">Semester</td>
+                <td class="field">
+                    <!-- radio buttons: only one option can be selected -->
+                    <input type="radio" id="sem5" name="semester" value="5" checked>
+                    <label for="sem5">5</label>
+                    <input type="radio" id="sem6" name="semester" value="6">
+                    <label for="sem6">6</label>
+                    <input type="radio" id="sem7" name="semester" value="7">
+                    <label for="sem7">7</label>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">Subjects of interest</td>
+                <td class="field">
+                    <!-- check boxes: any number of options can be selected -->
+                    <input type="checkbox" id="wt" name="subject" value="wt" checked>
+                    <label for="wt">Web Technology</label><br>
+                    <input type="checkbox" id="dbms" name="subject" value="dbms">
+                    <label for="dbms">DBMS</label><br>
+                    <input type="checkbox" id="cn" name="subject" value="cn">
+                    <label for="cn">Computer Networks</label>
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label"><label for="colour">Favourite colour</label></td>
+                <td class="field">
+                    <input type="color" id="colour" name="colour" value="#1f4e79">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label"><label for="marks">Previous semester marks (out of 100)</label></td>
+                <td class="field">
+                    <input type="range" id="marks" name="marks" min="0" max="100" value="75"
+                           oninput="document.getElementById('marksValue').textContent = this.value;">
+                    <span id="marksValue">75</span>
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label"><label for="photo">Photo</label></td>
+                <td class="field">
+                    <input type="file" id="photo" name="photo" accept="image/*">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label"><label for="search">Search a subject</label></td>
+                <td class="field">
+                    <input type="search" id="search" name="search" placeholder="type to filter">
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label"><label for="city">City</label></td>
+                <td class="field">
+                    <!-- datalist gives suggestions while still allowing free text -->
+                    <input type="text" id="city" name="city" list="cities" placeholder="start typing">
+                    <datalist id="cities">
+                        <option value="Bengaluru">
+                        <option value="Mysuru">
+                        <option value="Mangaluru">
+                        <option value="Hubballi">
+                    </datalist>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">Gender</td>
+                <td class="field">
+                    <fieldset>
+                        <legend>Select one</legend>
+                        <input type="radio" id="male" name="gender" value="male" checked>
+                        <label for="male">Male</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                        <input type="radio" id="other" name="gender" value="other">
+                        <label for="other">Other</label>
+                    </fieldset>
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label"><label for="address">Address</label></td>
+                <td class="field">
+                    <textarea id="address" name="address" rows="4" cols="40"
+                              placeholder="House number, street, city, PIN code"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label"><label for="comments">Comments</label></td>
+                <td class="field">
+                    <textarea id="comments" name="comments" rows="3" cols="40"></textarea>
+                </td>
+            </tr>
+
+            <tr class="row-alt">
+                <td class="label"></td>
+                <td class="field">
+                    <input type="submit" value="Register">
+                    <input type="reset" value="Clear form">
+                </td>
+            </tr>
+
+        </table>
+    </form>
+
+</body>
+</html>

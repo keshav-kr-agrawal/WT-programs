@@ -1,0 +1,93 @@
+/* Style sheet for the jQuery experiment */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f5f9;
+    margin: 0;
+    padding: 25px;
+    color: #2b2b2b;
+}
+
+h2 {
+    color: #1f4e79;
+    font-size: 22px;
+}
+
+section.demo {
+    background-color: #ffffff;
+    border: 1px solid #c8d3e0;
+    border-radius: 6px;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+}
+
+section.demo h3 {
+    margin-top: 0;
+    font-size: 17px;
+    color: #2e6b30;
+}
+
+button {
+    background-color: #1f4e79;
+    color: #ffffff;
+    border: 0;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background-color: #2c6aa0;
+}
+
+#intro {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+ul {
+    font-size: 15px;
+}
+
+/* the box that is animated in part (b) */
+#growBox {
+    width: 160px;
+    height: 90px;
+    background-color: #4a90d9;
+    color: #ffffff;
+    text-align: center;
+    line-height: 90px;
+    font-size: 14px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+/* the divs whose colour changes in part (c) */
+.stage {
+    position: relative;
+    height: 120px;
+    background-color: #f7fafd;
+    border: 1px dashed #c8d3e0;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+div.box {
+    position: relative;
+    width: 90px;
+    height: 45px;
+    background-color: #4a90d9;
+    color: #ffffff;
+    text-align: center;
+    line-height: 45px;
+    font-size: 13px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.note {
+    font-size: 13px;
+    color: #6b6b6b;
+}

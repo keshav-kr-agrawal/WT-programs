@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator">
+        <h2>Simple Calculator</h2>
+        <p class="note">
+            Enter two numbers and press the button for the operation.
+            Square root and square use the first number only.
+        </p>
+
+        <div class="inputs">
+            <label for="num1">First number</label>
+            <input type="number" id="num1" value="12" step="any">
+
+            <label for="num2">Second number</label>
+            <input type="number" id="num2" value="5" step="any">
+        </div>
+
+        <div class="buttons">
+            <button type="button" onclick="calculate('sum')">Sum</button>
+            <button type="button" onclick="calculate('product')">Product</button>
+            <button type="button" onclick="calculate('difference')">Difference</button>
+            <button type="button" onclick="calculate('remainder')">Remainder</button>
+            <button type="button" onclick="calculate('quotient')">Quotient</button>
+            <button type="button" onclick="calculate('power')">Power</button>
+            <button type="button" onclick="calculate('squareroot')">Square root</button>
+            <button type="button" onclick="calculate('square')">Square</button>
+        </div>
+
+        <div class="result">
+            <p id="expression">Press a button to calculate</p>
+            <p id="answer">0</p>
+        </div>
+
+        <button type="button" class="clear" onclick="clearResult()">Clear</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

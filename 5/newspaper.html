@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Campus Times</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- header: the masthead of the newspaper -->
+    <header class="page-header">
+        <h1>The Campus Times</h1>
+        <p>Bengaluru edition | Wednesday, 16 December 2026 | Price: free</p>
+    </header>
+
+    <!-- navigation inside the header area -->
+    <nav>
+        <a href="#campus">Campus</a>
+        <a href="#technology">Technology</a>
+        <a href="#sports">Sports</a>
+        <a href="#scores">Scores</a>
+    </nav>
+
+    <main>
+
+        <!-- the main news column -->
+        <section class="news" id="campus">
+
+            <article class="story">
+                <h2>Web Technology lab records a full attendance</h2>
+                <p class="byline">By a staff reporter</p>
+                <p>
+                    The Web Technology laboratory has recorded full attendance for
+                    the third week in a row. Students finished the ten experiments
+                    in the syllabus, from the first page of basic HTML tags to the
+                    Ajax exercise at the end of the list.
+                </p>
+                <p>
+                    The lab in charge said the exercises are meant to be written by
+                    hand first and typed later, so that the code is understood before
+                    it is run.
+                </p>
+            </article>
+
+            <article class="story" id="technology">
+                <h2>Students build a small issue tracker in React</h2>
+                <p class="byline">By the technology desk</p>
+                <p>
+                    A second year project team has built an issue tracker that lists
+                    problems in a table and loads the data asynchronously, showing a
+                    loading message while the request is in progress.
+                </p>
+
+                <!-- figure with a picture and its caption -->
+                <figure>
+                    <img src="news.svg" alt="An illustration of the campus buildings">
+                    <figcaption>
+                        The main block, where the computer laboratories are housed.
+                    </figcaption>
+                </figure>
+            </article>
+
+            <article class="story" id="sports">
+                <h2>Inter department cricket final ends in a tie</h2>
+                <p class="byline">By the sports desk</p>
+                <p>
+                    Both teams finished on 148 runs, so the trophy will be shared this
+                    year. The match was stopped by rain after the eighteenth over of
+                    the second innings.
+                </p>
+            </article>
+
+            <!-- the scores table -->
+            <table class="scores" id="scores">
+                <caption>Semester results, Computer Science</caption>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Internal</th>
+                        <th>External</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Web Technology</td><td>47</td><td>44</td><td>91</td></tr>
+                    <tr><td>DBMS</td><td>45</td><td>41</td><td>86</td></tr>
+                    <tr><td>Computer Networks</td><td>43</td><td>39</td><td>82</td></tr>
+                    <tr><td>Operating Systems</td><td>46</td><td>42</td><td>88</td></tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <!-- aside: a smaller column with related information -->
+        <aside>
+            <h3>Also in this issue</h3>
+            <p>
+                The library will stay open until 9 pm during the examination weeks.
+                Students can borrow up to four books at a time.
+            </p>
+            <h3>Notice board</h3>
+            <p>
+                Lab records for Web Technology are to be submitted on Friday before
+                the afternoon session.
+            </p>
+            <h3>Weather</h3>
+            <p>
+                Clear sky in the morning, light rain expected after four in the
+                evening. Maximum temperature 27 degrees.
+            </p>
+        </aside>
+
+    </main>
+
+    <!-- footer: the end of the page -->
+    <footer class="page-footer">
+        <p>
+            The Campus Times, published by the student press club.
+            Write to <a href="mailto:editor@example.com">editor@example.com</a>
+            for corrections.
+        </p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* Style sheet for the registration form */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef2f7;
+    margin: 0;
+    padding: 25px;
+}
+
+h2 {
+    color: #1f4e79;
+    font-size: 24px;
+    text-align: center;
+}
+
+/* the table is used only for alignment, so it has no visible borders */
+table.form-table {
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-collapse: collapse;
+    border: 1px solid #c8d3e0;
+}
+
+table.form-table td {
+    padding: 8px 14px;
+    vertical-align: top;
+}
+
+/* the label column */
+table.form-table td.label {
+    color: #1f4e79;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: right;
+    width: 190px;
+}
+
+/* the input column */
+table.form-table td.field {
+    font-size: 14px;
+    color: #333333;
+}
+
+table.form-table tr.row-alt {
+    background-color: #f7f9fc;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="url"],
+select,
+textarea {
+    border: 1px solid #a9b7c6;
+    border-radius: 3px;
+    padding: 5px;
+    font-size: 14px;
+    color: #222222;
+    background-color: #fdfdfd;
+}
+
+input[type="submit"] {
+    background-color: #1f4e79;
+    color: #ffffff;
+    border: 0;
+    padding: 8px 18px;
+    font-size: 15px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+input[type="reset"] {
+    background-color: #d9dee5;
+    color: #333333;
+    border: 0;
+    padding: 8px 18px;
+    font-size: 15px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.hint {
+    color: #7a7a7a;
+    font-size: 12px;
+}
+
+.required {
+    color: #b30000;
+}
+
+fieldset {
+    border: 1px solid #c8d3e0;
+    padding: 10px 15px;
+    margin: 0;
+}
+
+legend {
+    color: #1f4e79;
+    font-size: 14px;
+    font-weight: bold;
+}

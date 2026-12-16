@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>External Style Sheet and CSS Selectors</title>
+    <!-- the style sheet is linked from outside the page, so one file can style many pages -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>Experiment 3: external style sheet and CSS selectors</h2>
+
+    <p id="intro">
+        Every rule on this page comes from the external file
+        <span>style.css</span>. The page itself has no style block, which shows
+        that a single style sheet can be reused by any number of pages.
+    </p>
+
+    <hr>
+
+    <h3>1. Element selectors</h3>
+    <p>
+        The rules for h2, h3, hr, p, div, span, time, img and a in style.css are
+        element selectors. They match every tag of that name on the page, so all
+        the paragraphs here share the same font, size and colour.
+    </p>
+    <p>
+        The date of the lab session is <time datetime="2026-12-16">16 December 2026</time>
+        and the time tag is styled with its own background and monospace font.
+    </p>
+
+    <div>
+        This div gets the border, padding and light background from the div rule.
+        <p>A paragraph inside a div is picked up by the descendant selector div p.</p>
+    </div>
+
+    <h3>2. Class selector</h3>
+    <p class="highlight">
+        Class selectors start with a dot. This paragraph has class="highlight",
+        so it gets the yellow background. The same class can be used on many
+        elements, which is why it is the usual way to style a group of items.
+    </p>
+    <div class="highlight">
+        The same class on a div shows that a class is not tied to one tag.
+    </div>
+
+    <h3>3. ID selector</h3>
+    <p id="intro">
+        An id selector starts with a hash. There can be only one element with a
+        given id on a page, so it is used for a single, unique block. This
+        paragraph uses id="intro" and is therefore larger and bold.
+    </p>
+
+    <h3>4. Grouping selector</h3>
+    <p>
+        The rule <span>h2, h3</span> groups two tags in one declaration, so both
+        headings get the same letter spacing without writing the rule twice.
+    </p>
+
+    <h3>5. Descendant and child selectors</h3>
+    <ul>
+        <li>This first list item is bold because of the pseudo-class li:first-child.</li>
+        <li>The items are spaced by the child selector ul &gt; li.</li>
+    </ul>
+    <p>
+        A descendant selector matches at any depth (div p), while a child
+        selector matches only direct children (ul &gt; li).
+    </p>
+
+    <h3>6. Adjacent sibling selector</h3>
+    <p>
+        This paragraph is written straight after an h3, so the rule h3 + p makes
+        it italic. Only the element that immediately follows the heading is
+        affected.
+    </p>
+
+    <h3>7. Attribute selector and pseudo-classes</h3>
+    <p>
+        Links can be matched by their attributes. The
+        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors" target="_blank">MDN page on CSS selectors</a>
+        opens in a new tab, so the attribute selector a[target="_blank"] adds a
+        small note after it. The same link changes colour under the mouse
+        because of the a:hover pseudo-class.
+    </p>
+    <p>
+        A plain link like <a href="https://www.w3.org/Style/CSS/">the W3C CSS page</a>
+        gets the normal link style from the a rule.
+    </p>
+
+    <hr>
+
+    <h3>8. Image and pseudo-element</h3>
+    <p>
+        The img rule sets a fixed width, a border, rounded corners and a little
+        padding around the picture. The first line of every paragraph on this
+        page is in small capitals because of the p::first-line pseudo-element.
+    </p>
+    <p>
+        <img src="picture.svg" alt="A small drawing of a sun over two hills">
+    </p>
+
+</body>
+</html>
