@@ -1,166 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Time Table</title>
-    <style>
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            margin: 30px;
-            background-color: #fdfdfd;
-        }
-
-        table {
-            border-collapse: collapse;
-        }
-
-        caption {
-            font-size: 22px;
-            font-weight: bold;
-            padding-bottom: 12px;
-            color: #1f4e79;
-        }
-
-        th, td {
-            border: 1px solid #444444;
-            padding: 8px 10px;
-            text-align: center;
-            font-size: 14px;
-        }
-
-        /* header row of the timetable */
-        thead th {
-            background-color: #33506b;
-            color: #ffffff;
-        }
-
-        /* colour option for rows: odd and even rows get different shades */
-        .row-odd {
-            background-color: #f6f8fa;
-        }
-
-        .row-even {
-            background-color: #ffffff;
-        }
-
-        /* lab hours are highlighted in yellow */
-        .lab {
-            background-color: #fff2a8;
-            font-weight: bold;
-        }
-
-        /* elective hours are highlighted in green */
-        .elective {
-            background-color: #cdeccd;
-            font-weight: bold;
-        }
-
-        /* the lunch column */
-        .break {
-            background-color: #f0dcdc;
-            writing-mode: vertical-rl;
-            letter-spacing: 2px;
-        }
-
-        /* table footer */
-        tfoot td {
-            background-color: #e8eef5;
-            font-weight: bold;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Time Table</title>
+<style>
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    background: #f7f5f0;
+    margin: 24px;
+    color: #111;
+  }
+  .sheet {
+    background: #ffffff;
+    border: 1px solid #d8d2c4;
+    padding: 18px 22px 26px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  /* header block: name, USN, semester, section */
+  .info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #f1e6d2;
+    border: 1px solid #cbbfa6;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .info div span { font-weight: normal; }
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    margin: 18px 0 4px;
+    letter-spacing: 0.5px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 15px;
+    margin: 0 0 12px;
+    font-style: italic;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid #4a4a4a;
+    text-align: center;
+    padding: 3px 2px;
+    height: 22px;
+    overflow-wrap: break-word;
+  }
+  thead th {
+    background: #f3e7cd;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  th.day-head { width: 92px; background: #f3e7cd; }
+  th.tea-head { width: 62px; font-size: 11px; }
+  /* row colouring: alternate day bands, as the printed sheet does */
+  .row-a td { background: #ece3f0; }   /* MON, WED, FRI */
+  .row-b td { background: #ddeade; }   /* TUE, THUR, SAT */
+  td.day {
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+    background: #e6dced;
+  }
+  .row-b td.day { background: #d6e6d8; }
+  td.subj, td.teach, td.room { font-weight: bold; }
+  /* lab hours: tan, distinct from the lecture cells */
+  td.lab {
+    background: #f6dfc2;
+    font-weight: bold;
+  }
+  td.lab-head { font-size: 12px; }
+  /* elective hours: the lab list asks for a second highlight colour.
+     No elective hour appears in this section's timetable, so the rule is
+     kept for the colour scheme and is unused. */
+  td.elective {
+    background: #cfe8cf;
+    font-weight: bold;
+  }
+  /* the 10:00-10:30 tea break band runs down the whole day block */
+  td.brk {
+    background: #b9b9b9;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+  }
+  tfoot td {
+    background: #f3e7cd;
+    font-size: 12px;
+    text-align: left;
+    padding: 6px 10px;
+    font-weight: normal;
+  }
+  tfoot .legend-key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #4a4a4a;
+    vertical-align: -2px;
+    margin: 0 4px 0 10px;
+  }
+  .k-lab { background: #f6dfc2; }
+  .k-lect { background: #ece3f0; }
+  .k-elec { background: #cfe8cf; }
+</style>
 </head>
 <body>
+<div class="sheet">
 
-    <table>
-        <caption>Time Table</caption>
+  <div class="info">
+    <div>NAME : <span>Keshav</span></div>
+    <div>USN : <span>1BI24CS100</span></div>
+    <div>SEMESTER : <span>V</span></div>
+    <div>SECTION : <span>B</span></div>
+  </div>
 
-        <!-- Table header: two header rows, the first one uses rowspan and colspan -->
-        <thead>
-            <tr>
-                <th rowspan="2">Day / Period</th>
-                <th>I</th>
-                <th>II</th>
-                <th>III</th>
-                <th>IV</th>
-                <th rowspan="2">Lunch Break</th>
-                <th>V</th>
-                <th>VI</th>
-                <th>VII</th>
-            </tr>
-            <tr>
-                <th>9:00 - 9:55</th>
-                <th>9:55 - 10:50</th>
-                <th>11:05 - 12:00</th>
-                <th>12:00 - 12:55</th>
-                <th>1:40 - 2:35</th>
-                <th>2:35 - 3:30</th>
-                <th>3:30 - 4:25</th>
-            </tr>
-        </thead>
+  <h1>Time table V sem</h1>
+  <p class="subtitle">V sem B section time table</p>
 
-        <tbody>
-            <tr class="row-odd">
-                <th>Monday</th>
-                <td>Web Technology</td>
-                <td>Maths III</td>
-                <td>DBMS</td>
-                <td>Operating Systems</td>
-                <!-- the lunch cell is merged down the five working days -->
-                <td rowspan="5" class="break">LUNCH</td>
-                <td>Computer Networks</td>
-                <td>Software Engineering</td>
-                <td class="elective">Elective: Python</td>
-            </tr>
+  <table>
+    <thead>
+      <tr><th class="day-head">Time/Days</th><th>8:00am<br>-<br>9:00am</th><th>9:00am<br>-<br>10:00am</th><th class="tea-head">10:00am<br>-<br>10:30am</th><th>10:30am<br>-<br>11:30am</th><th>11:30am<br>-<br>12:30pm</th><th>12:30pm<br>-<br>1:30pm</th><th>1:30pm<br>-<br>2:30pm</th><th>2:30pm<br>-<br>3:30pm</th><th>3:30pm<br>-<br>4:30pm</th><th>4:30pm<br>-<br>5:30pm</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row-a"><td class="day" rowspan="3">MON</td><td class="subj">CNS</td><td class="subj">TOC</td><td class="brk" rowspan="18">TEA<br>BREAK</td><td class="subj">AI</td><td class="subj">SE</td><td class="subj">RM</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr class="row-a"><td class="teach">KNP</td><td class="teach">SHG</td><td class="teach">MJ</td><td class="teach">MH</td><td class="teach"></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr class="row-a"><td class="room">523</td><td class="room">523</td><td class="room">523</td><td class="room">523</td><td class="room">523</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr class="row-b"><td class="day" rowspan="3">TUE</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td class="subj">AI</td><td class="subj">SE</td><td class="subj">TOC</td><td class="subj">CNS</td><td>&nbsp;</td></tr>
+      <tr class="row-b"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td class="teach">MJ</td><td class="teach">MH</td><td class="teach">SHG</td><td class="teach">KNP</td><td>&nbsp;</td></tr>
+      <tr class="row-b"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td class="room">521</td><td class="room">521</td><td class="room">521</td><td class="room">521</td><td>&nbsp;</td></tr>
+      <tr class="row-a"><td class="day" rowspan="3">WED</td><td class="subj">RM</td><td class="subj">SE</td><td class="subj">TOC</td><td class="subj">AI</td><td>&nbsp;</td><td>&nbsp;</td><td class="lab lab-head" colspan="2">WT Lab/CNS</td><td>&nbsp;</td></tr>
+      <tr class="row-a"><td class="teach"></td><td class="teach">MH</td><td class="teach">SHG</td><td class="teach">MJ</td><td>&nbsp;</td><td>&nbsp;</td><td class="lab">B1+B2</td><td class="lab">B3+B4</td><td>&nbsp;</td></tr>
+      <tr class="row-a"><td class="room">523</td><td class="room">523</td><td class="room">523</td><td class="room">523</td><td>&nbsp;</td><td>&nbsp;</td><td class="lab">503</td><td class="lab">527A</td><td>&nbsp;</td></tr>
+      <tr class="row-b"><td class="day" rowspan="3">THUR</td><td>&nbsp;</td><td>&nbsp;</td><td class="subj">TOC</td><td class="subj">Online</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr class="row-b"><td>&nbsp;</td><td>&nbsp;</td><td class="teach">SHG</td><td class="teach">KRS</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr class="row-b"><td>&nbsp;</td><td>&nbsp;</td><td class="room">523</td><td class="room">G-Meet</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr class="row-a"><td class="day" rowspan="3">FRI</td><td class="lab lab-head" colspan="2">WT-Lab/CNS Lab</td><td>&nbsp;</td><td class="subj">TOC</td><td class="subj">CNS</td><td>&nbsp;</td><td class="subj">RM</td><td class="subj">SE</td><td>&nbsp;</td></tr>
+      <tr class="row-a"><td class="lab">B3+B4</td><td class="lab">B1+B2</td><td>&nbsp;</td><td class="teach">SHG</td><td class="teach">KNP</td><td>&nbsp;</td><td class="teach"></td><td class="teach">MH</td><td>&nbsp;</td></tr>
+      <tr class="row-a"><td class="lab">503</td><td class="lab">527A</td><td>&nbsp;</td><td class="room">527C</td><td class="room">527C</td><td>&nbsp;</td><td class="room">527C</td><td class="room">527C</td><td>&nbsp;</td></tr>
+      <tr class="row-b"><td class="day" rowspan="3">SAT</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr class="row-b"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr class="row-b"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="11">
+          Lab hours are highlighted in tan<span class="legend-key k-lab"></span>
+          and lecture hours follow the day band colouring
+          <span class="legend-key k-lect"></span> (lavender for MON, WED, FRI and
+          green for TUE, THUR, SAT). Elective hours use their own colour
+          <span class="legend-key k-elec"></span>; this section has no elective hour
+          in the timetable. The 10:00am - 10:30am band is the tea break.
+        </td>
+      </tr>
+    </tfoot>
+  </table>
 
-            <tr class="row-even">
-                <th>Tuesday</th>
-                <td>Maths III</td>
-                <td>DBMS</td>
-                <td colspan="2" class="lab">Web Technology Lab</td>
-                <td>Operating Systems</td>
-                <td>Computer Networks</td>
-                <td class="elective">Elective: Python</td>
-            </tr>
-
-            <tr class="row-odd">
-                <th>Wednesday</th>
-                <td>DBMS</td>
-                <td>Computer Networks</td>
-                <td>Software Engineering</td>
-                <td>Web Technology</td>
-                <td colspan="3" class="lab">DBMS Lab</td>
-            </tr>
-
-            <tr class="row-even">
-                <th>Thursday</th>
-                <td>Operating Systems</td>
-                <td>Software Engineering</td>
-                <td>Maths III</td>
-                <td>Computer Networks</td>
-                <td>Web Technology</td>
-                <td>DBMS</td>
-                <td class="elective">Elective: Cyber Security</td>
-            </tr>
-
-            <tr class="row-odd">
-                <th>Friday</th>
-                <td>Web Technology</td>
-                <td>Maths III</td>
-                <td>Operating Systems</td>
-                <td>Software Engineering</td>
-                <td colspan="3" class="lab">Operating Systems Lab</td>
-            </tr>
-        </tbody>
-
-        <!-- Table footer -->
-        <tfoot>
-            <tr>
-                <td colspan="9">
-                    Lab hours are highlighted in yellow and elective hours in green.
-                </td>
-            </tr>
-        </tfoot>
-    </table>
-
+</div>
 </body>
 </html>
